@@ -1,13 +1,32 @@
-import { createBoard, placeMark } from './game/board.ts';
 import { createGame, makeMove } from './game/game.ts';
-import { checkWinner, checkDraw } from './game/rules.ts';
+import { renderBoard } from './ui/boardView.ts';
+import { renderStatus } from './ui/statusView.ts';
+import "./style.css";
+
+const boardElementResult = document.querySelector<HTMLDivElement>("#board");
+const statusElementResult = document.querySelector<HTMLParagraphElement>("#status");
+
+if (!boardElementResult || !statusElementResult){
+  throw new Error("Required HTML elements not found.");
+}
+
+const boardElement : HTMLDivElement = boardElementResult
+const statusElement : HTMLParagraphElement = statusElementResult
 
 let game = createGame();
 
-game = makeMove(game, 0);
-game = makeMove(game, 3);
-game = makeMove(game, 1);
-game = makeMove(game, 4);
-game = makeMove(game, 2);
+function updateUI(): void{
+  renderBoard(boardElement,game.board,handleCellClick);
+  renderStatus(statusElement,game);
+}
 
-console.log("Finished game:",game)
+function handleCellClick(position: number): void {
+  try{
+    game = makeMove(game,position)
+    updateUI();
+  } catch(error) {
+    console.error(error)
+  }
+}
+
+updateUI();
