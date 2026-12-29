@@ -1,17 +1,20 @@
 import { createGame, makeMove } from './game/game.ts';
 import { renderBoard } from './ui/boardView.ts';
 import { renderStatus } from './ui/statusView.ts';
+import { renderControls } from './ui/controls.ts';
 import "./style.css";
 
 const boardElementResult = document.querySelector<HTMLDivElement>("#board");
 const statusElementResult = document.querySelector<HTMLParagraphElement>("#status");
+const controlsElementResult = document.querySelector<HTMLDivElement>("#controls");
 
-if (!boardElementResult || !statusElementResult){
+if (!boardElementResult || !statusElementResult || !controlsElementResult){
   throw new Error("Required HTML elements not found.");
 }
 
-const boardElement : HTMLDivElement = boardElementResult
-const statusElement : HTMLParagraphElement = statusElementResult
+const boardElement : HTMLDivElement = boardElementResult;
+const statusElement : HTMLParagraphElement = statusElementResult;
+const controlsElement : HTMLDivElement = controlsElementResult;
 
 let game = createGame();
 
@@ -29,4 +32,10 @@ function handleCellClick(position: number): void {
   }
 }
 
+function handleRestart():void{
+  game = createGame();
+  updateUI();
+}
+
+renderControls(controlsElement,handleRestart);
 updateUI();
